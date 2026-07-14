@@ -12,7 +12,8 @@ const MANUAL_FUNCTION_OVERRIDES: Array<{
     after: "rlGetMatrixViewOffsetStereo",
     function: {
       name: "rlSetMatrixProjection",
-      description: "Set a custom projection matrix (replaces internal projection matrix)",
+      description:
+        "Set a custom projection matrix (replaces internal projection matrix)",
       returnType: "void",
       params: [{ type: "Matrix", name: "projection" }],
     },
@@ -21,14 +22,122 @@ const MANUAL_FUNCTION_OVERRIDES: Array<{
     after: "rlSetMatrixProjection",
     function: {
       name: "rlSetMatrixModelview",
-      description: "Set a custom modelview matrix (replaces internal modelview matrix)",
+      description:
+        "Set a custom modelview matrix (replaces internal modelview matrix)",
       returnType: "void",
       params: [{ type: "Matrix", name: "view" }],
     },
   },
+  {
+    after: "rlSetMatrixModelview",
+    function: {
+      name: "rlUnloadVertexArray",
+      description: "Unload vertex array (VAO)",
+      returnType: "void",
+      params: [{ type: "unsigned int", name: "vaoId" }],
+    },
+  },
+  {
+    after: "rlUnloadVertexArray",
+    function: {
+      name: "rlUnloadVertexBuffer",
+      description: "Unload vertex buffer object (VBO)",
+      returnType: "void",
+      params: [{ type: "unsigned int", name: "vboId" }],
+    },
+  },
+  {
+    after: "rlUnloadVertexBuffer",
+    function: {
+      name: "rlEnableDepthTest",
+      description: "Enable depth test",
+      returnType: "void",
+      params: [],
+    },
+  },
+  {
+    after: "rlEnableDepthTest",
+    function: {
+      name: "rlDisableDepthTest",
+      description: "Disable depth test",
+      returnType: "void",
+      params: [],
+    },
+  },
+  {
+    after: "rlDisableDepthTest",
+    function: {
+      name: "rlEnableDepthMask",
+      description: "Enable depth write",
+      returnType: "void",
+      params: [],
+    },
+  },
+  {
+    after: "rlEnableDepthMask",
+    function: {
+      name: "rlDisableDepthMask",
+      description: "Disable depth write",
+      returnType: "void",
+      params: [],
+    },
+  },
+  {
+    after: "rlDisableDepthMask",
+    function: {
+      name: "rlEnableBackfaceCulling",
+      description: "Enable backface culling",
+      returnType: "void",
+      params: [],
+    },
+  },
+  {
+    after: "rlEnableBackfaceCulling",
+    function: {
+      name: "rlDisableBackfaceCulling",
+      description: "Disable backface culling",
+      returnType: "void",
+      params: [],
+    },
+  },
+  {
+    after: "rlDisableBackfaceCulling",
+    function: {
+      name: "rlColorMask",
+      description: "Control color-channel writes",
+      returnType: "void",
+      params: [
+        { type: "bool", name: "r" },
+        { type: "bool", name: "g" },
+        { type: "bool", name: "b" },
+        { type: "bool", name: "a" },
+      ],
+    },
+  },
+  {
+    after: "rlColorMask",
+    function: {
+      name: "rlEnableWireMode",
+      description: "Enable wire mode",
+      returnType: "void",
+      params: [],
+    },
+  },
+  {
+    after: "rlEnableWireMode",
+    function: {
+      name: "rlDisableWireMode",
+      description: "Disable wire and point mode",
+      returnType: "void",
+      params: [],
+    },
+  },
 ];
 
-const PRIMITIVE_TYPE_INFO: Record<string, { ffi: string; ts: string; runtimeTs: string }> = {
+const PRIMITIVE_TYPE_INFO: Record<
+  string,
+  { ffi: string; ts: string; runtimeTs: string }
+> = {
   void: { ffi: "void", ts: "void", runtimeTs: "void" },
   bool: { ffi: "bool", ts: "CBool", runtimeTs: "boolean" },
   _Bool: { ffi: "bool", ts: "CBool", runtimeTs: "boolean" },
@@ -46,7 +155,11 @@ const PRIMITIVE_TYPE_INFO: Record<string, { ffi: string; ts: string; runtimeTs: 
   "long long": { ffi: "i64", ts: "CLongLong", runtimeTs: "bigint" },
   "long long int": { ffi: "i64", ts: "CLongLongInt", runtimeTs: "bigint" },
   "unsigned long long": { ffi: "u64", ts: "CULongLong", runtimeTs: "bigint" },
-  "unsigned long long int": { ffi: "u64", ts: "CULongLongInt", runtimeTs: "bigint" },
+  "unsigned long long int": {
+    ffi: "u64",
+    ts: "CULongLongInt",
+    runtimeTs: "bigint",
+  },
   float: { ffi: "f32", ts: "CFloat", runtimeTs: "number" },
   double: { ffi: "f64", ts: "CDouble", runtimeTs: "number" },
   size_t: { ffi: "usize", ts: "CSizeT", runtimeTs: "number | bigint" },
@@ -61,7 +174,11 @@ const PRIMITIVE_TYPE_INFO: Record<string, { ffi: string; ts: string; runtimeTs: 
   uint32_t: { ffi: "u32", ts: "CUInt32T", runtimeTs: "number" },
   int64_t: { ffi: "i64", ts: "CInt64T", runtimeTs: "bigint" },
   uint64_t: { ffi: "u64", ts: "CUInt64T", runtimeTs: "bigint" },
-  va_list: { ffi: "pointer", ts: "Deno.PointerValue<unknown>", runtimeTs: "Deno.PointerValue<unknown>" },
+  va_list: {
+    ffi: "pointer",
+    ts: "Deno.PointerValue<unknown>",
+    runtimeTs: "Deno.PointerValue<unknown>",
+  },
   "...": { ffi: "pointer", ts: "unknown", runtimeTs: "unknown" },
 };
 
@@ -243,7 +360,9 @@ async function resolveApiJsonPath(path?: string): Promise<string> {
   }
 
   throw new Error(
-    `Could not locate raylib_api.json in any known location: ${API_JSON_PATH_CANDIDATES.join(", ")}`,
+    `Could not locate raylib_api.json in any known location: ${
+      API_JSON_PATH_CANDIDATES.join(", ")
+    }`,
   );
 }
 
@@ -255,14 +374,18 @@ export async function loadRaylibApi(path?: string): Promise<RaylibApi> {
 }
 
 export function sanitizeRaylibApiJson(raw: string): string {
-  return raw.split("\n").map((line) => sanitizeDescriptionLine(line)).join("\n");
+  return raw.split("\n").map((line) => sanitizeDescriptionLine(line)).join(
+    "\n",
+  );
 }
 
 function applyManualFunctionOverrides(api: RaylibApi): RaylibApi {
   const functions = [...api.functions];
 
   for (const override of MANUAL_FUNCTION_OVERRIDES) {
-    if (functions.some((entry) => entry.name === override.function.name)) continue;
+    if (functions.some((entry) => entry.name === override.function.name)) {
+      continue;
+    }
 
     const anchorIndex = override.after === undefined
       ? -1
@@ -361,7 +484,9 @@ function collectAllTypes(api: RaylibApi): string[] {
 
 function summarizeTypes(api: RaylibApi) {
   const structs = new Set(api.structs.map((entry) => entry.name));
-  const aliases = new Set(api.aliases.map((entry) => normalizeAliasName(entry.name)));
+  const aliases = new Set(
+    api.aliases.map((entry) => normalizeAliasName(entry.name)),
+  );
   const enums = new Set(api.enums.map((entry) => entry.name));
   const callbacks = new Set(api.callbacks.map((entry) => entry.name));
 
@@ -375,7 +500,8 @@ function summarizeTypes(api: RaylibApi) {
     if (PRIMITIVE_TYPES.has(parsed.core)) {
       primitiveCores.add(parsed.core);
     } else if (
-      structs.has(parsed.core) || aliases.has(parsed.core) || enums.has(parsed.core) ||
+      structs.has(parsed.core) || aliases.has(parsed.core) ||
+      enums.has(parsed.core) ||
       callbacks.has(parsed.core)
     ) {
       namedCores.add(parsed.core);
@@ -407,11 +533,14 @@ function createContext(api: RaylibApi): GenerationContext {
     aliases: new Map(
       api.aliases.map((entry) => {
         const name = normalizeAliasName(entry.name);
-        return [name, {
+        return [
           name,
-          type: entry.type,
-          isPointerAlias: entry.name.startsWith("*"),
-        } satisfies AliasInfo];
+          {
+            name,
+            type: entry.type,
+            isPointerAlias: entry.name.startsWith("*"),
+          } satisfies AliasInfo,
+        ];
       }),
     ),
     enums: new Set(api.enums.map((entry) => entry.name)),
@@ -464,7 +593,10 @@ function resolveFfiType(
   const resolved = resolveNamedType(parsed.core, context);
   switch (resolved.kind) {
     case "primitive":
-      return { ok: true, ffi: JSON.stringify(PRIMITIVE_TYPE_INFO[resolved.name].ffi) };
+      return {
+        ok: true,
+        ffi: JSON.stringify(PRIMITIVE_TYPE_INFO[resolved.name].ffi),
+      };
     case "struct":
       return { ok: true, ffi: `${resolved.name}ByValue` };
     case "enum":
@@ -472,13 +604,22 @@ function resolveFfiType(
     case "callback":
       return context.supportedCallbacks.has(resolved.name)
         ? { ok: true, ffi: `"function"` }
-        : { ok: false, reason: `${usage}: callback ${resolved.name} is unsupported` };
+        : {
+          ok: false,
+          reason: `${usage}: callback ${resolved.name} is unsupported`,
+        };
     case "opaque":
-      return { ok: false, reason: `${usage}: opaque non-pointer type ${resolved.name}` };
+      return {
+        ok: false,
+        reason: `${usage}: opaque non-pointer type ${resolved.name}`,
+      };
     case "alias":
       if (resolved.alias.isPointerAlias) return { ok: true, ffi: `"pointer"` };
       if (seenAliases.has(resolved.alias.name)) {
-        return { ok: false, reason: `${usage}: circular alias ${resolved.alias.name}` };
+        return {
+          ok: false,
+          reason: `${usage}: circular alias ${resolved.alias.name}`,
+        };
       }
       seenAliases.add(resolved.alias.name);
       return resolveFfiType(resolved.alias.type, context, usage, seenAliases);
@@ -542,7 +683,8 @@ function isCharCore(core: string): boolean {
 }
 
 function isCharBufferType(parsed: ParsedType): boolean {
-  return parsed.pointerDepth === 0 && parsed.arrays.length === 1 && isCharCore(parsed.core);
+  return parsed.pointerDepth === 0 && parsed.arrays.length === 1 &&
+    isCharCore(parsed.core);
 }
 
 function getPrimitivePointerAlias(core: string): string | null {
@@ -630,7 +772,9 @@ function getByValueExpr(
   if (scalar === null) return null;
 
   for (let i = parsed.arrays.length - 1; i >= 0; i--) {
-    scalar = `{ struct: [${Array.from({ length: parsed.arrays[i] }, () => scalar).join(", ")}] }`;
+    scalar = `{ struct: [${
+      Array.from({ length: parsed.arrays[i] }, () => scalar).join(", ")
+    }] }`;
   }
 
   return scalar;
@@ -675,7 +819,9 @@ function isByValueStructLike(
     case "struct":
       return true;
     case "alias":
-      if (resolved.alias.isPointerAlias || seenAliases.has(resolved.alias.name)) {
+      if (
+        resolved.alias.isPointerAlias || seenAliases.has(resolved.alias.name)
+      ) {
         return false;
       }
       seenAliases.add(resolved.alias.name);
@@ -740,7 +886,10 @@ function mapPrimitiveToByteType(core: string): string | null {
 function collectSupportedCallbacks(
   api: RaylibApi,
   context: GenerationContext,
-): { supported: Map<string, GeneratedCallback>; unsupported: UnsupportedItem[] } {
+): {
+  supported: Map<string, GeneratedCallback>;
+  unsupported: UnsupportedItem[];
+} {
   const supported = new Map<string, GeneratedCallback>();
   const unsupported: UnsupportedItem[] = [];
 
@@ -772,7 +921,11 @@ function collectSupportedCallbacks(
     }
 
     if (!isSupported) continue;
-    supported.set(callback.name, { name: callback.name, params, result: result.ffi });
+    supported.set(callback.name, {
+      name: callback.name,
+      params,
+      result: result.ffi,
+    });
   }
 
   return { supported, unsupported };
@@ -885,11 +1038,15 @@ function emitRawBindings(
   lines.push("");
   lines.push("export type RaylibSymbols = typeof symbolDefinitions;");
   lines.push("");
-  lines.push('export type StructBytes<T = unknown> = Uint8Array<ArrayBufferLike>;');
+  lines.push(
+    "export type StructBytes<T = unknown> = Uint8Array<ArrayBufferLike>;",
+  );
   lines.push("export type CStringLike = string | CStringPointer;");
   lines.push("export type StructLike<T> = T | StructBytes<T>;");
   lines.push("");
-  lines.push("function coerceCStringLike(value: CStringLike): CStringPointer {");
+  lines.push(
+    "function coerceCStringLike(value: CStringLike): CStringPointer {",
+  );
   lines.push('  return typeof value === "string" ? cstr(value) : value;');
   lines.push("}");
   lines.push("");
@@ -897,13 +1054,17 @@ function emitRawBindings(
   lines.push("  value: StructLike<T>,");
   lines.push("  structDef: { toBytes(value: T): Uint8Array },");
   lines.push("): StructBytes<T> {");
-  lines.push("  return value instanceof Uint8Array ? value as StructBytes<T> : structDef.toBytes(value as T);");
+  lines.push(
+    "  return value instanceof Uint8Array ? value as StructBytes<T> : structDef.toBytes(value as T);",
+  );
   lines.push("}");
   lines.push("");
   lines.push("export const unsupportedCallbacks = [");
   for (const item of callbackPass.unsupported) {
     lines.push(
-      `  { name: ${JSON.stringify(item.name)}, reason: ${JSON.stringify(item.reason)} },`,
+      `  { name: ${JSON.stringify(item.name)}, reason: ${
+        JSON.stringify(item.reason)
+      } },`,
     );
   }
   lines.push("] as const;");
@@ -911,7 +1072,9 @@ function emitRawBindings(
   lines.push("export const unsupportedFunctions = [");
   for (const item of functionPass.unsupported) {
     lines.push(
-      `  { name: ${JSON.stringify(item.name)}, reason: ${JSON.stringify(item.reason)} },`,
+      `  { name: ${JSON.stringify(item.name)}, reason: ${
+        JSON.stringify(item.reason)
+      } },`,
     );
   }
   lines.push("] as const;");
@@ -920,11 +1083,17 @@ function emitRawBindings(
   for (const candidate of manualStructCandidates) {
     lines.push("  {");
     lines.push(`    name: ${JSON.stringify(candidate.name)},`);
-    lines.push(`    description: ${JSON.stringify(candidate.description ?? "")},`);
+    lines.push(
+      `    description: ${JSON.stringify(candidate.description ?? "")},`,
+    );
     lines.push(`    returnType: ${JSON.stringify(candidate.returnType)},`);
     lines.push(`    params: ${JSON.stringify(candidate.params)},`);
-    lines.push(`    byValueReturn: ${JSON.stringify(candidate.byValueReturn)},`);
-    lines.push(`    byValueParams: ${JSON.stringify(candidate.byValueParams)},`);
+    lines.push(
+      `    byValueReturn: ${JSON.stringify(candidate.byValueReturn)},`,
+    );
+    lines.push(
+      `    byValueParams: ${JSON.stringify(candidate.byValueParams)},`,
+    );
     lines.push("  },");
   }
   lines.push("] as const;");
@@ -937,10 +1106,12 @@ function emitRawBindings(
   lines.push("  }");
   lines.push("}");
   lines.push("");
-  lines.push("let raylibLibrary: Deno.DynamicLibrary<RaylibSymbols> | null = null;");
+  lines.push(
+    "let raylibLibrary: Deno.DynamicLibrary<RaylibSymbols> | null = null;",
+  );
   lines.push("");
   lines.push(
-    'export function loadRaylib(path = getDefaultRaylibLibraryName()): Deno.DynamicLibrary<RaylibSymbols> {',
+    "export function loadRaylib(path = getDefaultRaylibLibraryName()): Deno.DynamicLibrary<RaylibSymbols> {",
   );
   lines.push("  raylibLibrary ??= Deno.dlopen(path, symbolDefinitions);");
   lines.push("  return raylibLibrary;");
@@ -957,16 +1128,24 @@ function emitRawBindings(
   lines.push("  return raylibLibrary !== null;");
   lines.push("}");
   lines.push("");
-  lines.push("function requireRaylibLibrary(): Deno.DynamicLibrary<RaylibSymbols> {");
+  lines.push(
+    "function requireRaylibLibrary(): Deno.DynamicLibrary<RaylibSymbols> {",
+  );
   lines.push("  if (raylibLibrary === null) {");
-  lines.push('    throw new Error("Raylib library not loaded. Call loadRaylib() first.");');
+  lines.push(
+    '    throw new Error("Raylib library not loaded. Call loadRaylib() first.");',
+  );
   lines.push("  }");
   lines.push("  return raylibLibrary;");
   lines.push("}");
   lines.push("");
-  lines.push('export type RaylibLoadedSymbols = Deno.DynamicLibrary<RaylibSymbols>["symbols"];');
+  lines.push(
+    'export type RaylibLoadedSymbols = Deno.DynamicLibrary<RaylibSymbols>["symbols"];',
+  );
   lines.push("");
-  lines.push("export function getRaylibLibrary(): Deno.DynamicLibrary<RaylibSymbols> {");
+  lines.push(
+    "export function getRaylibLibrary(): Deno.DynamicLibrary<RaylibSymbols> {",
+  );
   lines.push("  return requireRaylibLibrary();");
   lines.push("}");
   lines.push("");
@@ -976,7 +1155,9 @@ function emitRawBindings(
   lines.push("");
   lines.push(...emitFunctionWrappers(api, functionPass.supported, context));
   lines.push("");
-  lines.push(...emitHighLevelFunctionWrappers(api, functionPass.supported, context));
+  lines.push(
+    ...emitHighLevelFunctionWrappers(api, functionPass.supported, context),
+  );
   lines.push("");
   lines.push(...emitRaylibNamespace(api, functionPass.supported, context));
 
@@ -990,7 +1171,9 @@ function emitRawBindings(
 
 function emitPrimitiveScalarAliases(): string[] {
   return getPrimitiveScalarAliasNames().map((name) => {
-    const info = Object.values(PRIMITIVE_TYPE_INFO).find((entry) => entry.ts === name);
+    const info = Object.values(PRIMITIVE_TYPE_INFO).find((entry) =>
+      entry.ts === name
+    );
     if (info === undefined) {
       throw new Error(`Missing primitive type info for ${name}`);
     }
@@ -1083,17 +1266,33 @@ function emitDefineDefinition(entry: RaylibDefine): string[] {
       return [`export const ${entry.name}: CInt = ${Number(entry.value)};`];
     case "LONG":
     case "LONG_LONG":
-      return [`export const ${entry.name}: CLongLong = ${BigInt(entry.value as number | string)}n;`];
+      return [
+        `export const ${entry.name}: CLongLong = ${
+          BigInt(entry.value as number | string)
+        }n;`,
+      ];
     case "FLOAT":
     case "DOUBLE":
-      return [`export const ${entry.name}: CFloat = ${normalizeCExpression(String(entry.value))};`];
+      return [
+        `export const ${entry.name}: CFloat = ${
+          normalizeCExpression(String(entry.value))
+        };`,
+      ];
     case "FLOAT_MATH":
-      return [`export const ${entry.name}: CFloat = ${normalizeCExpression(String(entry.value))};`];
+      return [
+        `export const ${entry.name}: CFloat = ${
+          normalizeCExpression(String(entry.value))
+        };`,
+      ];
     case "STRING":
-      return [`export const ${entry.name} = ${JSON.stringify(String(entry.value))};`];
+      return [
+        `export const ${entry.name} = ${JSON.stringify(String(entry.value))};`,
+      ];
     case "COLOR": {
       const colorValue = parseColorDefine(String(entry.value));
-      return colorValue === null ? [] : [`export const ${entry.name}: Color = ${colorValue};`];
+      return colorValue === null
+        ? []
+        : [`export const ${entry.name}: Color = ${colorValue};`];
     }
     default:
       return typeof entry.value === "number"
@@ -1134,15 +1333,29 @@ function emitFunctionWrappers(
         const struct = getByValueStructName(param.type, context);
         return struct === null ? null : { name: param.name, struct };
       })
-      .filter((entry): entry is { name: string; struct: string } => entry !== null);
-    const byValueReturn = getByValueStructName(getFunctionReturnType(api, fn.name), context);
+      .filter((entry): entry is { name: string; struct: string } =>
+        entry !== null
+      );
+    const byValueReturn = getByValueStructName(
+      getFunctionReturnType(api, fn.name),
+      context,
+    );
 
     const paramDocs = params.map((param) => {
       const struct = getByValueStructName(param.type, context);
       const details = [];
-      if ((param.description ?? "").trim().length > 0) details.push(param.description!.trim());
-      if (struct !== null) details.push(`Pass struct bytes created with ${struct}.toBytes(value).`);
-      return { name: sanitizeIdentifier(param.name), description: details.join(" ") };
+      if ((param.description ?? "").trim().length > 0) {
+        details.push(param.description!.trim());
+      }
+      if (struct !== null) {
+        details.push(
+          `Pass struct bytes created with ${struct}.toBytes(value).`,
+        );
+      }
+      return {
+        name: sanitizeIdentifier(param.name),
+        description: details.join(" "),
+      };
     });
     lines.push(...makeJsDocComment(
       getFunctionDescription(api, fn.name) || fn.name,
@@ -1156,7 +1369,9 @@ function emitFunctionWrappers(
 
     const safeParamNames = makeSafeParamNames(params);
     const paramDeclarations = params.map((param, index) =>
-      `${safeParamNames[index]}: ${getWrapperParamType(fn.name, index, param.type, context)}`
+      `${safeParamNames[index]}: ${
+        getWrapperParamType(fn.name, index, param.type, context)
+      }`
     );
     const returnType = getWrapperReturnType(fn.name, rawReturnType, context);
     const callArgs = params.map((param, index) => {
@@ -1166,11 +1381,17 @@ function emitFunctionWrappers(
         : `${safeParamNames[index]} as unknown as BufferSource`;
     }).join(", ");
 
-    lines.push(`export function ${fn.name}(${paramDeclarations.join(", ")}): ${returnType} {`);
+    lines.push(
+      `export function ${fn.name}(${
+        paramDeclarations.join(", ")
+      }): ${returnType} {`,
+    );
     if (rawReturnType === "void") {
       lines.push(`  return getRaylibSymbols().${fn.name}(${callArgs});`);
     } else {
-      lines.push(`  return getRaylibSymbols().${fn.name}(${callArgs}) as unknown as ${returnType};`);
+      lines.push(
+        `  return getRaylibSymbols().${fn.name}(${callArgs}) as unknown as ${returnType};`,
+      );
     }
     lines.push("}");
     lines.push("");
@@ -1210,11 +1431,20 @@ function emitHighLevelFunctionWrappers(
     const byValueReturn = getByValueStructName(rawReturnType, context);
     const paramDocs = params.map((param) => {
       const details = [];
-      if ((param.description ?? "").trim().length > 0) details.push(param.description!.trim());
-      if (isConstCStringType(param.type, context)) details.push("Accepts a JS string or a raw C string pointer.");
+      if ((param.description ?? "").trim().length > 0) {
+        details.push(param.description!.trim());
+      }
+      if (isConstCStringType(param.type, context)) {
+        details.push("Accepts a JS string or a raw C string pointer.");
+      }
       const struct = getByValueStructName(param.type, context);
-      if (struct !== null) details.push(`Accepts a ${struct} object or raw struct bytes.`);
-      return { name: sanitizeIdentifier(param.name), description: details.join(" ") };
+      if (struct !== null) {
+        details.push(`Accepts a ${struct} object or raw struct bytes.`);
+      }
+      return {
+        name: sanitizeIdentifier(param.name),
+        description: details.join(" "),
+      };
     });
 
     lines.push(...makeJsDocComment(
@@ -1230,16 +1460,22 @@ function emitHighLevelFunctionWrappers(
     ));
 
     const paramDeclarations = params.map((param, index) =>
-      `${safeParamNames[index]}: ${getHighLevelParamType(fn.name, index, param.type, context)}`
+      `${safeParamNames[index]}: ${
+        getHighLevelParamType(fn.name, index, param.type, context)
+      }`
     );
     const callArgs = params.map((param, index) =>
       getHighLevelCallArg(safeParamNames[index], param.type, context)
     ).join(", ");
     const returnType = getHighLevelReturnType(fn.name, rawReturnType, context);
 
-    lines.push(`  ${fn.name}(${paramDeclarations.join(", ")}): ${returnType} {`);
+    lines.push(
+      `  ${fn.name}(${paramDeclarations.join(", ")}): ${returnType} {`,
+    );
     if (byValueReturn !== null) {
-      lines.push(`    return ${byValueReturn}.fromBytes(${fn.name}(${callArgs}));`);
+      lines.push(
+        `    return ${byValueReturn}.fromBytes(${fn.name}(${callArgs}));`,
+      );
     } else if (rawReturnType === "void") {
       lines.push(`    return ${fn.name}(${callArgs});`);
     } else {
@@ -1321,7 +1557,9 @@ function emitRaylibNamespace(
   }
   lines.push("");
   lines.push("export function raylib(): never {");
-  lines.push('  throw new Error("raylib is a namespace object and cannot be called.");');
+  lines.push(
+    '  throw new Error("raylib is a namespace object and cannot be called.");',
+  );
   lines.push("}");
   lines.push("");
   lines.push("export namespace raylib {");
@@ -1359,7 +1597,11 @@ function emitStructDefinitions(
     for (const field of struct.fields) {
       const byteType = getByteTypeExpr(field.type, context);
       if (byteType === null) {
-        lines.push(`  // TODO unsupported field ${field.name}: ${JSON.stringify(field.type)},`);
+        lines.push(
+          `  // TODO unsupported field ${field.name}: ${
+            JSON.stringify(field.type)
+          },`,
+        );
       } else {
         lines.push(`  ${field.name}: ${byteType},`);
       }
@@ -1371,7 +1613,11 @@ function emitStructDefinitions(
     for (const field of struct.fields) {
       const ffiType = getByValueExpr(field.type, context);
       if (ffiType === null) {
-        lines.push(`    // TODO unsupported field ${field.name}: ${JSON.stringify(field.type)},`);
+        lines.push(
+          `    // TODO unsupported field ${field.name}: ${
+            JSON.stringify(field.type)
+          },`,
+        );
       } else {
         lines.push(`    ${ffiType},`);
       }
@@ -1390,11 +1636,15 @@ function emitStructDefinitions(
     lines.push(`  fromBytes(bytes: Uint8Array): ${struct.name} {`);
     lines.push(`    return readByValueStruct(bytes, ${struct.name}Struct);`);
     lines.push("  },");
-    lines.push(`  createPointer(value: ${struct.name}): StructPointerHandle<${struct.name}> {`);
+    lines.push(
+      `  createPointer(value: ${struct.name}): StructPointerHandle<${struct.name}> {`,
+    );
     lines.push(`    return createPointerStruct(value, ${struct.name}Struct);`);
     lines.push("  },");
     lines.push(`  readBytes(view: DataView): ${struct.name} {`);
-    lines.push(`    return ${struct.name}Struct.read(view) as unknown as ${struct.name};`);
+    lines.push(
+      `    return ${struct.name}Struct.read(view) as unknown as ${struct.name};`,
+    );
     lines.push("  },");
     lines.push(`  writeBytes(value: ${struct.name}, view: DataView): void {`);
     lines.push(`    ${struct.name}Struct.write(value as any, view);`);
@@ -1458,7 +1708,9 @@ function emitStructValueHelpers(): string[] {
 }
 
 function emitOpaqueTypeDefinitions(context: GenerationContext): string[] {
-  return [...context.opaqueTypes].sort().map((name) => `export type ${name} = unknown;`);
+  return [...context.opaqueTypes].sort().map((name) =>
+    `export type ${name} = unknown;`
+  );
 }
 
 function emitAliasDefinitions(
@@ -1518,7 +1770,11 @@ function makeJsDocComment(
     }
   }
   for (const param of params) {
-    lines.push(`${prefix} * @param ${param.name}${param.description ? ` ${param.description}` : ""}`);
+    lines.push(
+      `${prefix} * @param ${param.name}${
+        param.description ? ` ${param.description}` : ""
+      }`,
+    );
   }
   if (returns !== undefined) {
     lines.push(`${prefix} * @returns ${returns}`);
@@ -1557,7 +1813,9 @@ function getWrapperParamType(
   }
 
   if (usesCallbackType(typeName, context)) {
-    return `Parameters<RaylibLoadedSymbols[${JSON.stringify(functionName)}]>[${paramIndex}]`;
+    return `Parameters<RaylibLoadedSymbols[${
+      JSON.stringify(functionName)
+    }]>[${paramIndex}]`;
   }
 
   return getTsType(typeName, context);
@@ -1599,7 +1857,10 @@ function usesCallbackType(
   }
 }
 
-function getFunctionByName(api: RaylibApi, name: string): RaylibFunction | undefined {
+function getFunctionByName(
+  api: RaylibApi,
+  name: string,
+): RaylibFunction | undefined {
   return api.functions.find((entry) => entry.name === name);
 }
 
@@ -1626,9 +1887,13 @@ function collectManualStructCandidates(
     const byValueParams = (fn.params ?? [])
       .map((param) => {
         const struct = getByValueStructName(param.type, context);
-        return struct === null ? null : { name: param.name, type: param.type, struct };
+        return struct === null
+          ? null
+          : { name: param.name, type: param.type, struct };
       })
-      .filter((entry): entry is { name: string; type: string; struct: string } =>
+      .filter((
+        entry,
+      ): entry is { name: string; type: string; struct: string } =>
         entry !== null
       );
 
@@ -1660,7 +1925,9 @@ function getByValueStructName(
     case "struct":
       return resolved.name;
     case "alias":
-      if (resolved.alias.isPointerAlias || seenAliases.has(resolved.alias.name)) {
+      if (
+        resolved.alias.isPointerAlias || seenAliases.has(resolved.alias.name)
+      ) {
         return null;
       }
       seenAliases.add(resolved.alias.name);
@@ -1736,7 +2003,9 @@ function getHighLevelParamType(
   }
 
   if (usesCallbackType(typeName, context)) {
-    return `Parameters<RaylibLoadedSymbols[${JSON.stringify(functionName)}]>[${paramIndex}]`;
+    return `Parameters<RaylibLoadedSymbols[${
+      JSON.stringify(functionName)
+    }]>[${paramIndex}]`;
   }
 
   return getTsType(typeName, context);
@@ -1802,7 +2071,9 @@ function getTypeDependencies(
     case "struct":
       return new Set([resolved.name]);
     case "alias":
-      if (resolved.alias.isPointerAlias || seenAliases.has(resolved.alias.name)) {
+      if (
+        resolved.alias.isPointerAlias || seenAliases.has(resolved.alias.name)
+      ) {
         return new Set();
       }
       seenAliases.add(resolved.alias.name);
@@ -1813,26 +2084,30 @@ function getTypeDependencies(
 }
 
 async function main() {
-  const api = await loadRaylibApi();
+  const api = await loadRaylibApi(Deno.args[0]);
   const context = createContext(api);
   const emitted = emitRawBindings(api, context);
   await Deno.writeTextFile(OUTPUT_PATH, emitted.source);
 
-  console.log(JSON.stringify({
-    output: OUTPUT_PATH,
-    defines: api.defines.length,
-    structs: api.structs.length,
-    aliases: api.aliases.length,
-    enums: api.enums.length,
-    callbacks: api.callbacks.length,
-    functions: api.functions.length,
-    ...summarizeTypes(api),
-    supportedFunctions: emitted.supportedFunctionCount,
-    unsupportedFunctionCount: emitted.unsupportedFunctions.length,
-    unsupportedCallbackCount: emitted.unsupportedCallbacks.length,
-    unsupportedFunctionSample: emitted.unsupportedFunctions.slice(0, 10),
-    unsupportedCallbackSample: emitted.unsupportedCallbacks.slice(0, 10),
-  }, null, 2));
+  console.log(JSON.stringify(
+    {
+      output: OUTPUT_PATH,
+      defines: api.defines.length,
+      structs: api.structs.length,
+      aliases: api.aliases.length,
+      enums: api.enums.length,
+      callbacks: api.callbacks.length,
+      functions: api.functions.length,
+      ...summarizeTypes(api),
+      supportedFunctions: emitted.supportedFunctionCount,
+      unsupportedFunctionCount: emitted.unsupportedFunctions.length,
+      unsupportedCallbackCount: emitted.unsupportedCallbacks.length,
+      unsupportedFunctionSample: emitted.unsupportedFunctions.slice(0, 10),
+      unsupportedCallbackSample: emitted.unsupportedCallbacks.slice(0, 10),
+    },
+    null,
+    2,
+  ));
 }
 
 if (import.meta.main) {

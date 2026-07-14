@@ -14852,6 +14852,143 @@ export const symbolDefinitions = {
     parameters: [MatrixByValue],
     result: "void",
   },
+  /*
+  rlUnloadVertexArray
+  Description: Unload vertex array (VAO)
+  Parameters: [
+    {
+      "type": "unsigned int",
+      "name": "vaoId"
+    }
+  ]
+  Return: void
+  */
+  rlUnloadVertexArray: {
+    parameters: ["u32"],
+    result: "void",
+  },
+  /*
+  rlUnloadVertexBuffer
+  Description: Unload vertex buffer object (VBO)
+  Parameters: [
+    {
+      "type": "unsigned int",
+      "name": "vboId"
+    }
+  ]
+  Return: void
+  */
+  rlUnloadVertexBuffer: {
+    parameters: ["u32"],
+    result: "void",
+  },
+  /*
+  rlEnableDepthTest
+  Description: Enable depth test
+  Parameters: []
+  Return: void
+  */
+  rlEnableDepthTest: {
+    parameters: [],
+    result: "void",
+  },
+  /*
+  rlDisableDepthTest
+  Description: Disable depth test
+  Parameters: []
+  Return: void
+  */
+  rlDisableDepthTest: {
+    parameters: [],
+    result: "void",
+  },
+  /*
+  rlEnableDepthMask
+  Description: Enable depth write
+  Parameters: []
+  Return: void
+  */
+  rlEnableDepthMask: {
+    parameters: [],
+    result: "void",
+  },
+  /*
+  rlDisableDepthMask
+  Description: Disable depth write
+  Parameters: []
+  Return: void
+  */
+  rlDisableDepthMask: {
+    parameters: [],
+    result: "void",
+  },
+  /*
+  rlEnableBackfaceCulling
+  Description: Enable backface culling
+  Parameters: []
+  Return: void
+  */
+  rlEnableBackfaceCulling: {
+    parameters: [],
+    result: "void",
+  },
+  /*
+  rlDisableBackfaceCulling
+  Description: Disable backface culling
+  Parameters: []
+  Return: void
+  */
+  rlDisableBackfaceCulling: {
+    parameters: [],
+    result: "void",
+  },
+  /*
+  rlColorMask
+  Description: Control color-channel writes
+  Parameters: [
+    {
+      "type": "bool",
+      "name": "r"
+    },
+    {
+      "type": "bool",
+      "name": "g"
+    },
+    {
+      "type": "bool",
+      "name": "b"
+    },
+    {
+      "type": "bool",
+      "name": "a"
+    }
+  ]
+  Return: void
+  */
+  rlColorMask: {
+    parameters: ["bool", "bool", "bool", "bool"],
+    result: "void",
+  },
+  /*
+  rlEnableWireMode
+  Description: Enable wire mode
+  Parameters: []
+  Return: void
+  */
+  rlEnableWireMode: {
+    parameters: [],
+    result: "void",
+  },
+  /*
+  rlDisableWireMode
+  Description: Disable wire and point mode
+  Parameters: []
+  Return: void
+  */
+  rlDisableWireMode: {
+    parameters: [],
+    result: "void",
+  },
 } as const;
 
 export type RaylibSymbols = typeof symbolDefinitions;
@@ -23341,6 +23478,89 @@ export function rlSetMatrixModelview(view: StructBytes<Matrix>): void {
 }
 
 /**
+ * Unload vertex array (VAO)
+ * @param vaoId
+ */
+export function rlUnloadVertexArray(vaoId: CUInt): void {
+  return getRaylibSymbols().rlUnloadVertexArray(vaoId);
+}
+
+/**
+ * Unload vertex buffer object (VBO)
+ * @param vboId
+ */
+export function rlUnloadVertexBuffer(vboId: CUInt): void {
+  return getRaylibSymbols().rlUnloadVertexBuffer(vboId);
+}
+
+/**
+ * Enable depth test
+ */
+export function rlEnableDepthTest(): void {
+  return getRaylibSymbols().rlEnableDepthTest();
+}
+
+/**
+ * Disable depth test
+ */
+export function rlDisableDepthTest(): void {
+  return getRaylibSymbols().rlDisableDepthTest();
+}
+
+/**
+ * Enable depth write
+ */
+export function rlEnableDepthMask(): void {
+  return getRaylibSymbols().rlEnableDepthMask();
+}
+
+/**
+ * Disable depth write
+ */
+export function rlDisableDepthMask(): void {
+  return getRaylibSymbols().rlDisableDepthMask();
+}
+
+/**
+ * Enable backface culling
+ */
+export function rlEnableBackfaceCulling(): void {
+  return getRaylibSymbols().rlEnableBackfaceCulling();
+}
+
+/**
+ * Disable backface culling
+ */
+export function rlDisableBackfaceCulling(): void {
+  return getRaylibSymbols().rlDisableBackfaceCulling();
+}
+
+/**
+ * Control color-channel writes
+ * @param r
+ * @param g
+ * @param b
+ * @param a
+ */
+export function rlColorMask(r: CBool, g: CBool, b: CBool, a: CBool): void {
+  return getRaylibSymbols().rlColorMask(r, g, b, a);
+}
+
+/**
+ * Enable wire mode
+ */
+export function rlEnableWireMode(): void {
+  return getRaylibSymbols().rlEnableWireMode();
+}
+
+/**
+ * Disable wire and point mode
+ */
+export function rlDisableWireMode(): void {
+  return getRaylibSymbols().rlDisableWireMode();
+}
+
+/**
  * Ergonomic helper surface over the raw ABI-explicit API.
  *
  * Accepts high-level JS strings and struct objects for the subset of functions where coercion is straightforward and safe.
@@ -28960,6 +29180,89 @@ export const H = {
   rlSetMatrixModelview(view: StructLike<Matrix>): void {
     return rlSetMatrixModelview(coerceStructLike(view, Matrix));
   },
+
+  /**
+   * Unload vertex array (VAO)
+   * @param vaoId
+   */
+  rlUnloadVertexArray(vaoId: CUInt): void {
+    return rlUnloadVertexArray(vaoId);
+  },
+
+  /**
+   * Unload vertex buffer object (VBO)
+   * @param vboId
+   */
+  rlUnloadVertexBuffer(vboId: CUInt): void {
+    return rlUnloadVertexBuffer(vboId);
+  },
+
+  /**
+   * Enable depth test
+   */
+  rlEnableDepthTest(): void {
+    return rlEnableDepthTest();
+  },
+
+  /**
+   * Disable depth test
+   */
+  rlDisableDepthTest(): void {
+    return rlDisableDepthTest();
+  },
+
+  /**
+   * Enable depth write
+   */
+  rlEnableDepthMask(): void {
+    return rlEnableDepthMask();
+  },
+
+  /**
+   * Disable depth write
+   */
+  rlDisableDepthMask(): void {
+    return rlDisableDepthMask();
+  },
+
+  /**
+   * Enable backface culling
+   */
+  rlEnableBackfaceCulling(): void {
+    return rlEnableBackfaceCulling();
+  },
+
+  /**
+   * Disable backface culling
+   */
+  rlDisableBackfaceCulling(): void {
+    return rlDisableBackfaceCulling();
+  },
+
+  /**
+   * Control color-channel writes
+   * @param r
+   * @param g
+   * @param b
+   * @param a
+   */
+  rlColorMask(r: CBool, g: CBool, b: CBool, a: CBool): void {
+    return rlColorMask(r, g, b, a);
+  },
+
+  /**
+   * Enable wire mode
+   */
+  rlEnableWireMode(): void {
+    return rlEnableWireMode();
+  },
+
+  /**
+   * Disable wire and point mode
+   */
+  rlDisableWireMode(): void {
+    return rlDisableWireMode();
+  },
 } as const;
 
 export type RaylibHighLevelApi = typeof H;
@@ -29655,6 +29958,17 @@ const raylibNamespace_AttachAudioMixedProcessor = AttachAudioMixedProcessor;
 const raylibNamespace_DetachAudioMixedProcessor = DetachAudioMixedProcessor;
 const raylibNamespace_rlSetMatrixProjection = rlSetMatrixProjection;
 const raylibNamespace_rlSetMatrixModelview = rlSetMatrixModelview;
+const raylibNamespace_rlUnloadVertexArray = rlUnloadVertexArray;
+const raylibNamespace_rlUnloadVertexBuffer = rlUnloadVertexBuffer;
+const raylibNamespace_rlEnableDepthTest = rlEnableDepthTest;
+const raylibNamespace_rlDisableDepthTest = rlDisableDepthTest;
+const raylibNamespace_rlEnableDepthMask = rlEnableDepthMask;
+const raylibNamespace_rlDisableDepthMask = rlDisableDepthMask;
+const raylibNamespace_rlEnableBackfaceCulling = rlEnableBackfaceCulling;
+const raylibNamespace_rlDisableBackfaceCulling = rlDisableBackfaceCulling;
+const raylibNamespace_rlColorMask = rlColorMask;
+const raylibNamespace_rlEnableWireMode = rlEnableWireMode;
+const raylibNamespace_rlDisableWireMode = rlDisableWireMode;
 
 type RaylibNamespaceType_CBool = CBool;
 type RaylibNamespaceType_CChar = CChar;
@@ -30426,6 +30740,17 @@ export namespace raylib {
   export const DetachAudioMixedProcessor = raylibNamespace_DetachAudioMixedProcessor;
   export const rlSetMatrixProjection = raylibNamespace_rlSetMatrixProjection;
   export const rlSetMatrixModelview = raylibNamespace_rlSetMatrixModelview;
+  export const rlUnloadVertexArray = raylibNamespace_rlUnloadVertexArray;
+  export const rlUnloadVertexBuffer = raylibNamespace_rlUnloadVertexBuffer;
+  export const rlEnableDepthTest = raylibNamespace_rlEnableDepthTest;
+  export const rlDisableDepthTest = raylibNamespace_rlDisableDepthTest;
+  export const rlEnableDepthMask = raylibNamespace_rlEnableDepthMask;
+  export const rlDisableDepthMask = raylibNamespace_rlDisableDepthMask;
+  export const rlEnableBackfaceCulling = raylibNamespace_rlEnableBackfaceCulling;
+  export const rlDisableBackfaceCulling = raylibNamespace_rlDisableBackfaceCulling;
+  export const rlColorMask = raylibNamespace_rlColorMask;
+  export const rlEnableWireMode = raylibNamespace_rlEnableWireMode;
+  export const rlDisableWireMode = raylibNamespace_rlDisableWireMode;
   export type CBool = RaylibNamespaceType_CBool;
   export type CChar = RaylibNamespaceType_CChar;
   export type CDouble = RaylibNamespaceType_CDouble;
